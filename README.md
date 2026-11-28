@@ -1,172 +1,51 @@
-<div align="center">
+knight-pair-site/
+├── index.html
+├── server.js
+├── package.json
+└── auth_info/        (created automatically later)
+{
+  "name": "knight-pair-site",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "@whiskeysockets/baileys": "^6.7.9",
+    "qrcode": "^1.5.3"
+  }
+}const express = require('express');
+const { default: makeWASocket, useMultiFileAuthState } = require('@whiskeysockets/baileys');
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=250&color=0:000000,50:00ff41,100:000000&text=RYAN%20BOT&fontColor=00ff41&fontSize=60&animation=fadeIn&fontAlignY=40"/>
+const app = express();
+app.use(express.json());
+app.use(express.static('public')); // serves index.html
 
-<h1>🤖 https://github.com/veersemie-ai/Ryan-mxd</h1>
+let sock;
 
-<p>
-A powerful multi-device WhatsApp Bot built with Node.js.
-</p>
+app.post('/pair', async (req, res) => {
+  const { number } = req.body;
+  if (!number) return res.status(400).json({ error: 'Number required' });
 
-<p>
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=00FF41&center=true&vCenter=true&width=800&lines=Ryan+Gayos;Fast+⚡+Secure+🔒+Reliable;Multi+Device+WhatsApp+Bot;Made+with+❤️+by+Ryan"/>
-</p>
+  try {
+    const { state, saveCreds } = await useMultiFileAuthState('auth_info');
+    sock = makeWASocket({ auth: state, printQRInTerminal: false });
 
----
+    sock.ev.on('creds.update', saveCreds);
 
-## 💎 Glass Buttons
+    if (!sock.authState.creds.registered) {
+      const code = await sock.requestPairingCode(number.replace(/[^0-9]/g, ''));
+      return res.json({ pairCode: code });
+    } else {
+      return res.json({ pairCode: 'Already linked' });
+    }
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to generate pair code' });
+  }
+});
 
-<p align="center">
-
-<a href="https://github.com/veersemie-ai/Ryan-mxd">
-<img src="https://img.shields.io/badge/Repository-000000?style=for-the-badge&logo=github&logoColor=00ff41"/>
-</a>
-
-<a href="#">
-<img src="https://img.shields.io/badge/Session_ID-00ff41?style=for-the-badge&logo=whatsapp&logoColor=000"/>
-</a>
-
-<a href="#">
-<img src="https://img.shields.io/badge/Deploy-0088ff?style=for-the-badge&logo=vercel&logoColor=white"/>
-</a>
-
-<a href="#">
-<img src="https://img.shields.io/badge/Support-ff0000?style=for-the-badge&logo=telegram&logoColor=white"/>
-</a>
-
-</p>
-
----
-
-## ⚡ Features
-
-```diff
-+ Multi Device Support
-+ AI Chat
-+ Downloader
-+ Group Management
-+ Auto Status View
-+ Sticker Creator
-+ Media Converter
-+ Anti Delete
-+ Welcome & Goodbye
-+ Anti Link
-+ Owner Commands
-+ Custom Plugins
-```
-
----
-
-## 📊 GitHub Stats
-
-<p align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=chartreuse-dark"/>
-
-<img height="170" src="https://github-readme-streak-stats.herokuapp.com/?user=YOUR_USERNAME&theme=chartreuse-dark"/>
-
-</p>
-
----
-
-## 📈 Languages
-
-<p align="center">
-
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact&theme=chartreuse-dark"/>
-
-</p>
-
----
-
-## 🐍 Contribution Snake
-
-<p align="center">
-
-<img src="https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_USERNAME/output/github-contribution-grid-snake-dark.svg"/>
-
-</p>
-
----
-
-## 🏆 GitHub Trophies
-
-<p align="center">
-
-<img src="https://github-profile-trophy.vercel.app/?username=YOUR_USERNAME&theme=matrix&no-frame=true&margin-w=10"/>
-
-</p>
-
----
-
-## ☕ Tech Stack
-
-<p align="center">
-
-<img src="https://skillicons.dev/icons?i=nodejs,javascript,github,vscode,git,npm"/>
-
-</p>
-
----
-
-## 🚀 Installation
-
-```bash
-https://github.com/veersemie-ai/Ryan-mxd
-cd RYAN-BOT
-
+app.listen(3000, () => console.log('Server running on port 3000'));
 npm install
-
 npm start
-```
-
----
-
-## ❤️ Support
-
-Give this repository a ⭐ if you like Ryan Bot.
-
----
-
-<img src="https://capsule-render.vercel.app/api?type=waving&height=150&section=footer&color=0:000000,50:00ff41,100:000000"/>
-
-</div>
-# ❤️ Credits
-
-Developer
-
-**Ryan**
-
-Powered by
-
-Ryan Bot
-
----
-
-# ⚠️ Disclaimer
-
-Ryan Bot is not affiliated with WhatsApp Inc.
-
-Use responsibly.
-
-The developers are not responsible for account bans caused by misuse.
-
----
-
-# ⭐ Support
-
-If you like Ryan Bot,
-
-⭐ Star the repository
-
-🍴 Fork the project
-
-Share it with friends.
-
----
-
-# 📜 License
-
-MIT License
-
-Copyright © 2026 Ryan
