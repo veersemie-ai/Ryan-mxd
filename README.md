@@ -9,7 +9,7 @@ A powerful multi-device WhatsApp Bot built with Node.js.
 </p>
 
 <p>
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=00FF41&center=true&vCenter=true&width=800&lines=Ryan+Bot;Fast+⚡+Secure+🔒+Reliable;Multi+Device+WhatsApp+Bot;Made+with+❤️+by+Ryan"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=00FF41&center=true&vCenter=true&width=800&lines=Ryan+Gayos;Fast+⚡+Secure+🔒+Reliable;Multi+Device+WhatsApp+Bot;Made+with+❤️+by+Ryan"/>
 </p>
 
 ---
